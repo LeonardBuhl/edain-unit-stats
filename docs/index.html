@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edain Unchained unit stats</title>
+<meta name="description" content="Compare units of the Edain Unchained mod side by side: raw stats, upgrades, ranks, hero and spell buffs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1c7 2 7 12 0 14M3 1v14M1 8h13M11 5l3 3-3 3' fill='none' stroke='%232f6f5e' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Edain Unchained unit stats</h1>
+  <p id="meta"></p>
+  <nav>
+    <button type="button" data-view="compare" aria-pressed="true">Compare</button>
+    <button type="button" data-view="browse" aria-pressed="false">All units</button>
+    <button type="button" data-view="about" aria-pressed="false">How the numbers work</button>
+  </nav>
+</header>
+
+<main>
+  <section id="compare">
+    <div class="scroll"><table id="cmp"></table></div>
+  </section>
+
+  <section id="browse" hidden>
+    <form id="filters" onsubmit="return false">
+      <label>Search <input type="search" id="q" placeholder="Unit name"></label>
+      <label>Army <select id="fArmy"></select></label>
+      <label>Type <select id="fCat"></select></label>
+      <span id="count" role="status"></span>
+    </form>
+    <p class="hint">Unmodified rank 1 stats, per soldier unless marked otherwise. Units shared by several armies appear once for each. Select a heading to sort.</p>
+    <div class="scroll"><table id="list"></table></div>
+  </section>
+
+  <section id="about" hidden class="prose">
+    <h2>Where the numbers come from</h2>
+    <p>Everything is read from the mod's own data files: unit, weapon, armor, upgrade and modifier definitions. Nothing is copied from tooltips, which are often out of date.</p>
+    <h2>What follows the mod's documented rules</h2>
+    <ul>
+      <li>Damage is (base + flat bonuses) × every damage multiplier.</li>
+      <li>Damage taken is damage × the armor value for that damage type × (1 − armor bonuses). Armor bonuses add up and are capped at <span id="cap"></span>%.</li>
+      <li>The same modifier never applies twice, even from two heroes.</li>
+      <li>Rank bonuses build on each other, so rank 5 includes ranks 2 to 4.</li>
+    </ul>
+    <h2>What is estimated (marked ≈)</h2>
+    <ul>
+      <li><strong>Attack time and damage per second.</strong> Worked out from the timing values in the files. Reload times with a random range use the average. Walking, aiming and animation are ignored.</li>
+      <li><strong>Buffs that replace each other.</strong> Many leadership bonuses do not stack. When you select several from the same category, only the strongest is counted and the others are crossed out.</li>
+      <li><strong>Health.</strong> Flat bonuses are added before percentage bonuses. The files do not state the order.</li>
+      <li><strong>Head to head</strong> compares one soldier hitting another. It ignores formations, flanking, trampling and splash damage on neighbours.</li>
+    </ul>
+    <h2>Known gaps</h2>
+    <ul>
+      <li>Buffs marked <em>special condition</em> depend on an internal trigger that the files do not explain in plain words. The internal name is shown instead.</li>
+      <li>Enemy debuffs and bonuses for standing near large groups are not included.</li>
+      <li>Some ships and siege units deal damage through scripts or crew, so no weapon is listed for them.</li>
+      <li>Belfalas Squire Pikemen show no attack with Forged Blades, because the mod's weapon file has no damage entry for that case.</li>
+      <li>Create-a-Hero is not included.</li>
+    </ul>
+    <p class="hint">Unofficial fan project, not affiliated with the Edain Mod team, Electronic Arts or Middle-earth Enterprises. It contains no game art, audio or code.</p>
+  </section>
+</main>
+<noscript>This page needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
