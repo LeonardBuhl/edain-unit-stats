@@ -66,6 +66,9 @@
     WEAPONSET_HERO_MODE: 'Ability active'
   }[x] || x.toLowerCase().replace(/_/g, ' '))).join(', ');
 
+  // Decorative: the unit's name always stands next to it.
+  const icon = u => u.ic ? `<img class="ic" src="icons/${u.ic}.png" alt="" width="80" height="80" loading="lazy">` : `<span class="ic" aria-hidden="true">${esc(u.name[0])}</span>`;
+
   // ---------------------------------------------------------------- describing buffs
   const pctd = v => (v > 100 ? '+' : '−') + num(Math.abs(v - 100), 0) + '%';
   const sign = v => (v < 0 ? '−' : '+') + num(Math.abs(v));
@@ -138,7 +141,7 @@
     const list = rows('Heroes', groups.hero) + rows('Spells', groups.spell) + rows('Units', groups.unit) + rows('Buildings', groups.building);
     const total = Object.values(groups).reduce((s, g) => s + g.size, 0);
     return `<div class="ctl">
-      <h3>${esc(u.name)}</h3>
+      <div class="who">${icon(u)}<h3>${esc(u.name)}</h3></div>
       <label class="field">Army<select data-c="${n}" data-k="army">${D.armies.map(a => `<option value="${a.id}"${a.id === c.army ? ' selected' : ''}>${esc(a.name)}</option>`).join('')}</select></label>
       <label class="field">Unit<select data-c="${n}" data-k="unit">${unitOptions(c.army, c.unit)}</select></label>
       <label class="field">Rank<select data-c="${n}" data-k="rank"${top < 2 ? ' disabled' : ''}>${Array.from({ length: top }, (_, i) =>
@@ -295,7 +298,7 @@
     if (k !== 'army' || dir < 0) shown.sort((x, y) => x[k] == null ? 1 : y[k] == null ? -1 : (typeof x[k] === 'string' ? x[k].localeCompare(y[k]) : x[k] - y[k]) * dir);
     $('count').textContent = shown.length + (shown.length === 1 ? ' entry' : ' entries');
     $('list').innerHTML = '<thead><tr><th></th>' + HEAD.map(([id, t, n]) => `<th scope="col"${n ? ' class="n"' : ''}${id === k ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-s="${id}">${t}${id === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('') +
-      '</tr></thead><tbody>' + (shown.map((r, i) => `<tr><td><button type="button" data-i="${i}" aria-label="Compare ${esc(r.name)}">Compare</button></td>` + HEAD.map(([id, , n]) => `<td${n ? ' class="n"' : ''}>${n ? num(r[id]) : esc(r[id])}</td>`).join('') +
+      '</tr></thead><tbody>' + (shown.map((r, i) => `<tr><td><button type="button" data-i="${i}" aria-label="Compare ${esc(r.name)}">Compare</button></td>` + HEAD.map(([id, , n]) => `<td${n ? ' class="n"' : ''}>${n ? num(r[id]) : id === 'name' ? `<span class="who">${icon(r.u)}${esc(r.name)}</span>` : esc(r[id])}</td>`).join('') +
       '</tr>').join('') || `<tr><td colspan="${HEAD.length + 1}">No units match. Clear the search or pick another army.</td></tr>`) + '</tbody>';
   }
   $('list').addEventListener('click', e => {

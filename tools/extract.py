@@ -4,10 +4,11 @@
 
 Read-only with respect to the game folder.
 """
-import collections, datetime, json, os, re, sys
+import collections, datetime, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sage
 from refpack import Bases
+from icons import Icons
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else sys.exit('usage: python tools/extract.py <game folder>')
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -749,10 +750,19 @@ def build():
     refs = {x for f in FILTERS for x in f[1] + f[2]}
     live_ids = {x for a in armies for x in a['units'] + a.get('special', [])}
     live = {k: u for k, u in UNITS.items() if k in live_ids}
+    pictures, folder = Icons(ROOT, G), os.path.join(HERE, 'docs', 'icons')
+    for old in glob.glob(folder + '/*.png'):
+        os.remove(old)
     for u in live.values():
         u['b'] = [ix[i] for i in u['b']]
         for b in u['m']:
             b['k'] = [k for k in b['k'] if k in refs]
+        # portrait first, then the button in the unit's own files, then the button that recruits it
+        o, lead = u['_o'], u['_lead']
+        recruit = [b.get('buttonimage') for b in G.buttons.values() if o.name.lower() in low(b.words('object'))]
+        icon = pictures.save([o.get('selectportrait'), lead.get('selectportrait'), o.get('buttonimage'), lead.get('buttonimage'), *recruit], folder)
+        if icon:
+            u['ic'] = icon
         del u['_o'], u['_lead']
     for a in armies:
         a.pop('_p', None)

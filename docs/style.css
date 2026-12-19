@@ -49,6 +49,10 @@ tr:first-child > * { border-top: 0; }
 .ctl label.field { display: grid; gap: 2px; color: var(--soft); font-size: .86rem; }
 .ctl select { width: 100%; color: var(--ink); font-size: .95rem; }
 .ctl h3 { font: 600 1.15rem/1.25 var(--serif); margin: 4px 0 0; overflow-wrap: anywhere; }
+.who { display: flex; align-items: center; gap: 12px; }
+.ic { width: 72px; height: 72px; flex: none; border-radius: 50%; background: var(--bg); }
+span.ic { display: grid; place-items: center; font: 600 1.6rem/1 var(--serif); color: var(--soft); }
+#list .who { gap: 10px; } #list .ic { width: 40px; height: 40px; } #list span.ic { font-size: 1.1rem; }
 .row { display: flex; flex-wrap: wrap; gap: 6px; }
 .row button { font-size: .86rem; padding: 3px 9px; min-height: 30px; }
 details { border: 1px solid var(--line); border-radius: 5px; padding: 0 8px; }
@@ -69,7 +73,7 @@ summary { cursor: pointer; padding: 6px 0; }
 #list .n { text-align: right; }
 #list thead th { padding: 0; }
 #list thead button { border: 0; background: none; width: 100%; text-align: inherit; font-weight: 600; padding: 8px 12px; }
-#list td:nth-child(2) { white-space: normal; min-width: 190px; }
+#list td:nth-child(2) { white-space: normal; min-width: 230px; }
 #list td { vertical-align: middle; }
 #list td button { padding: 2px 9px; min-height: 30px; font-size: .86rem; }
 #list tbody tr:hover { background: var(--best); }
@@ -81,4 +85,5 @@ summary { cursor: pointer; padding: 6px 0; }
   header, main { padding-left: 12px; padding-right: 12px; }
   #cmp col.lab { width: 112px; } #cmp col.unit { width: 236px; }
   th, td { padding: 6px 8px; }
+  .ctl .ic { width: 56px; height: 56px; }
 }

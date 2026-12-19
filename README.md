@@ -2,7 +2,7 @@
 
 A static page for comparing units of the Edain Unchained mod (Battle for Middle-earth II: Rise of the Witch-king) side by side: raw stats, upgrades, ranks, and buffs from heroes, spells and buildings.
 
-Unofficial fan project. It contains names and numbers only: no game art, audio or code.
+Unofficial fan project, not affiliated with the Edain Mod team, Electronic Arts or Middle-earth Enterprises. The unit portraits in `docs/icons` come from the mod and the game and belong to their respective owners.
 
 ## View it
 
@@ -18,7 +18,7 @@ Needs Python 3.10 or newer, no extra packages. Point it at the game folder that 
 python tools/extract.py "C:/path/to/RotWK"
 ```
 
-This rewrites `docs/data.js`. Optionally check the result with [Deno](https://deno.com):
+This rewrites `docs/data.js` and `docs/icons`. Optionally check the result with [Deno](https://deno.com):
 
 ```
 deno run --allow-read tools/check.js
@@ -30,6 +30,7 @@ deno run --allow-read tools/check.js
 | --- | --- |
 | `tools/sage.py` | Reads `.big` archives and the game's `.ini` format |
 | `tools/refpack.py` | Unpacks base layouts, to find which buildings each army has |
+| `tools/icons.py` | Cuts unit portraits out of the texture sheets |
 | `tools/extract.py` | Works out rosters, stats, upgrades and buffs, writes `docs/data.js` |
 | `tools/check.js` | Checks the data and the calculator |
 | `docs/calc.js` | Combines rank, upgrades and buffs into final numbers |
