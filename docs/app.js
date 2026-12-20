@@ -241,8 +241,9 @@
       row(dmgName(t), each(a, b, (x, y) => changed(x, y, 0, true).replace(/^([\d.,]+)/, '$1%')), a, 'low');
     }
 
+    $('cmp').style.setProperty('--n', cols.length);
+    $('cmp').classList.toggle('full', cols.length >= MAX);
     $('cmp').innerHTML = `<colgroup><col class="lab">${'<col class="unit">'.repeat(cols.length)}${pad ? '<col>' : ''}</colgroup><tbody>${rows.join('')}</tbody>`;
-    $('cmp').style.minWidth = (innerWidth <= 720 ? 112 + 236 * cols.length + 110 : 190 + 300 * cols.length + (pad ? 130 : 0)) + 'px';
     scroll.forEach(([n, y]) => { const e = document.querySelector(`#cmp details[data-n="${n}"] .opts`); if (e) e.scrollTop = y; });
     if (focus) {
       const e = [...document.querySelectorAll(`#cmp [data-c="${focus.c}"]`)].find(x => x.dataset.k === focus.k && x.dataset.a === focus.a && (focus.v == null || x.value === focus.v));

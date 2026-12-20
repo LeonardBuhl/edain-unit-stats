@@ -35,9 +35,21 @@ th, td { text-align: left; vertical-align: top; padding: 6px 12px; border-top: 1
 tr:first-child > * { border-top: 0; }
 
 /* compare */
-#cmp { table-layout: fixed; }
-#cmp col.lab { width: 190px; }
-#cmp col.unit { width: 300px; }
+/* Unit columns share the width that is left, so the table only scrolls when they would get narrower than --min. */
+#cmpbox { container-type: inline-size; }
+#cmp {
+  --lab: 190px; --min: 190px; --add: 120px;
+  --unit: clamp(var(--min), (100cqw - var(--lab) - var(--add)) / var(--n, 2), 300px);
+  table-layout: fixed; min-width: calc(var(--lab) + var(--n, 2) * var(--unit) + var(--add));
+}
+#cmp.full { --add: 0px; }
+#cmp col.lab { width: var(--lab); }
+#cmp col.unit { width: var(--unit); }
+@container (max-width: 1150px) {
+  #cmp { --lab: 150px; }
+  #cmp.full .ic { width: 52px; height: 52px; }
+  #cmp.full .who { gap: 8px; }
+}
 #cmp tbody th { font-weight: 400; color: var(--soft); position: sticky; left: 0; background: var(--panel); z-index: 1; }
 #cmp td { border-left: 1px solid var(--line); }
 #cmp tr.group th { color: var(--ink); font: 600 1.05rem/1.3 var(--serif); padding-top: 18px; position: static; }
@@ -83,7 +95,7 @@ summary { cursor: pointer; padding: 6px 0; }
 
 @media (max-width: 720px) {
   header, main { padding-left: 12px; padding-right: 12px; }
-  #cmp col.lab { width: 112px; } #cmp col.unit { width: 236px; }
+  #cmp { --lab: 112px; --min: 236px; }
   th, td { padding: 6px 8px; }
   .ctl .ic { width: 56px; height: 56px; }
 }
